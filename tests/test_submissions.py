@@ -24,6 +24,11 @@ ROOT = Path(__file__).resolve().parents[1]
 
 TRIANGLE_FILES = sorted(ROOT.glob("submissions/*/hw-01-triangle/triangle.py"))
 SORT_FILES = sorted(ROOT.glob("submissions/*/hw-02-sort/sort.py"))
+COURSE_TASK_FILES = [
+    path
+    for number in range(1, 31)
+    for path in sorted(ROOT.glob(f"submissions/*/task_{number:02}/task_{number:02}.py"))
+]
 
 
 def _test_id(path):
@@ -58,9 +63,9 @@ def load_solution(path):
 
 
 def test_at_least_one_submission():
-    assert TRIANGLE_FILES or SORT_FILES, (
+    assert TRIANGLE_FILES or SORT_FILES or COURSE_TASK_FILES, (
         "PR должен содержать решение в submissions/<фамилия>/<задание>/. "
-        "Сейчас не найдено ни triangle.py, ни sort.py."
+        "Сейчас не найдено ни triangle.py, ни sort.py, ни task_NN.py."
     )
 
 
