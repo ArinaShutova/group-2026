@@ -8,6 +8,7 @@ import ast
 import builtins
 import contextlib
 import importlib.util
+import inspect
 import io
 import math
 import tempfile
@@ -356,7 +357,7 @@ def check_24(m):
     raises(TypeError, m.BankAccount, 5, 0)
     raises(ValueError, m.BankAccount, "Аня", -1)
     raises(ValueError, account.deposit, 0)
-    raises(ValueError, account.withdraw, 101)
+    raises(ValueError, account.withdraw, 121)
 
 
 def check_25(m):
@@ -454,4 +455,8 @@ def test_solution_imports_silently(item):
 def test_solution_behaviour(item):
     number, path = item
     module = load_solution(path)
-    CHECKS[number](module, path)
+    check = CHECKS[number]
+    if len(inspect.signature(check).parameters) == 1:
+        check(module)
+    else:
+        check(module, path)
